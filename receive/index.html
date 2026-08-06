@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>croc-app — Receive</title>
+<style>
+  :root {
+    --bg: #5bc0eb;
+    --green-light: #8bc34a;
+    --green-dark: #33691e;
+    --text: #1a1a1a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    padding: 24px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 32px 28px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  }
+  h1 { font-size: 1.4rem; margin: 12px 0 4px; }
+  p.sub { color: #555; margin: 0 0 20px; font-size: 0.95rem; }
+  .code-box {
+    background: #f0f4f0;
+    border: 2px dashed var(--green-dark);
+    border-radius: 12px;
+    padding: 14px;
+    font-family: "SF Mono", Consolas, monospace;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+    word-break: break-all;
+  }
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 12px;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--green-dark); color: #fff; }
+  .btn-secondary { background: #eef2ee; color: var(--text); }
+  .status { font-size: 0.85rem; color: #777; margin-top: 8px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>croc-app</h1>
+    <p class="sub" id="subtitle">Opening the app…</p>
+    <div class="code-box" id="codeBox" style="display:none;"></div>
+    <a class="btn btn-primary" id="openBtn" style="display:none;">Open in croc-app</a>
+    <a class="btn btn-secondary" href="https://f-droid.org/en/packages/com.dking.crocapp/">Get it on F-Droid</a>
+    <a class="btn btn-secondary" href="https://github.com/Dking08/croc-app/releases/latest">Download APK from GitHub</a>
+    <p class="status" id="status"></p>
+  </div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get('code');
+  const subtitle = document.getElementById('subtitle');
+  const codeBox = document.getElementById('codeBox');
+  const openBtn = document.getElementById('openBtn');
+  const status = document.getElementById('status');
+
+  if (code) {
+    const deepLink = `croc://receive?code=${encodeURIComponent(code)}`;
+    codeBox.textContent = code;
+    codeBox.style.display = 'block';
+    openBtn.href = deepLink;
+    openBtn.style.display = 'block';
+    subtitle.textContent = 'Trying to open croc-app…';
+
+    // Attempt auto-launch once
+    window.location.href = deepLink;
+
+    setTimeout(() => {
+      subtitle.textContent = "Don't have croc-app installed? Get it below, then tap the code:";
+      status.textContent = 'Or open croc-app and enter the code manually.';
+    }, 1200);
+  } else {
+    subtitle.textContent = 'No code found in this link.';
+    status.textContent = 'Ask the sender for a fresh link or code.';
+  }
+</script>
+</body>
+</html>
