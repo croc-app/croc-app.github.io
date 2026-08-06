@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>croc-app — send it across</title>
+<meta name="description" content="A fast, mobile-first Android client for croc — encrypted peer-to-peer file and text transfer between any two devices, no account, no server storage.">
+<meta name="theme-color" content="#5bc0eb">
+<link rel="canonical" href="https://croc-app.github.io/">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="croc-app">
+<meta property="og:title" content="croc-app — send it across">
+<meta property="og:description" content="A fast, mobile-first Android client for croc — encrypted peer-to-peer transfer, no account, no server storage.">
+<meta property="og:url" content="https://croc-app.github.io/">
+<meta property="og:image" content="https://croc-app.github.io/logo.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="croc-app — send it across">
+<meta name="twitter:description" content="A fast, mobile-first Android client for croc — encrypted peer-to-peer transfer, no account, no server storage.">
+<meta name="twitter:image" content="https://croc-app.github.io/logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --water: #5bc0eb;
+    --water-deep: #379ac9;
+    --bank: #f4efe0;
+    --croc-light: #a6d654;
+    --croc: #7cb342;
+    --croc-dark: #2d5016;
+    --ink: #16321a;
+    --ink-soft: #4a5c46;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    background: var(--water);
+    overflow-x: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  a { color: inherit; }
+  .display { font-family: 'Fredoka', sans-serif; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* ---------- NAV ---------- */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px clamp(20px, 6vw, 64px);
+    position: relative;
+    z-index: 10;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-mark {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: block;
+  }
+  .brand-name { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.15rem; color: var(--ink); }
+  .nav-links { display: flex; gap: 28px; font-size: 0.92rem; font-weight: 500; }
+  .nav-links a { text-decoration: none; opacity: 0.85; }
+  .nav-links a:hover { opacity: 1; }
+  @media (max-width: 640px) { .nav-links { display: none; } }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    padding: clamp(40px, 8vw, 90px) clamp(20px, 6vw, 64px) 140px;
+    text-align: center;
+    position: relative;
+  }
+  .hero-logo {
+    width: clamp(84px, 12vw, 120px);
+    height: auto;
+    border-radius: 22px;
+    margin: 0 auto 22px;
+    display: block;
+    box-shadow: 0 14px 30px rgba(22, 50, 26, 0.22);
+    animation: bob 5s ease-in-out infinite;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .hero h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 7vw, 4.6rem);
+    line-height: 1.04;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    max-width: 15ch;
+    margin: 0 auto 20px;
+  }
+  .hero h1 .accent {
+    color: var(--croc-dark);
+    -webkit-text-stroke: 0;
+  }
+  .hero p {
+    font-size: clamp(1.02rem, 2vw, 1.2rem);
+    color: var(--ink);
+    opacity: 0.75;
+    max-width: 46ch;
+    margin: 0 auto 34px;
+    line-height: 1.55;
+  }
+  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 26px;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 0.98rem;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--croc-dark); color: #fff; box-shadow: 0 6px 0 #163008; }
+  .btn-primary:hover { box-shadow: 0 8px 0 #163008; }
+  .btn-primary:active { transform: translateY(2px); box-shadow: 0 4px 0 #163008; }
+  .btn-secondary { background: rgba(255,255,255,0.55); color: var(--ink); border: 2px solid rgba(45,80,22,0.25); }
+  .btn-secondary:hover { background: rgba(255,255,255,0.8); }
+
+  /* companion badge */
+  .companion-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.6);
+    border: 1.5px solid rgba(45,80,22,0.3);
+    border-radius: 999px;
+    padding: 9px 18px 9px 14px;
+    margin-bottom: 30px;
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+  .companion-badge .mono {
+    background: var(--ink);
+    color: var(--croc-light);
+    font-size: 0.78rem;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-weight: 500;
+  }
+  .companion-badge .badge-text { opacity: 0.85; }
+
+  /* wave divider */
+  .wave-wrap { position: relative; margin-top: -110px; line-height: 0; }
+  .wave-wrap svg { width: 100%; height: auto; display: block; }
+  .wave-anim { animation: drift 14s linear infinite; }
+  @keyframes drift {
+    from { transform: translateX(0); }
+    to { transform: translateX(-400px); }
+  }
+
+  /* ---------- BODY (bank) ---------- */
+  .bank { background: var(--bank); padding: 10px clamp(20px, 6vw, 64px) 100px; }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--croc);
+    font-weight: 600;
+    text-align: center;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    text-align: center;
+    margin-bottom: 50px;
+    color: var(--ink);
+  }
+
+  /* feature grid */
+  .features {
+    max-width: 1040px;
+    margin: 0 auto 100px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+  }
+  .feature {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 28px 24px;
+    border: 1px solid rgba(45,80,22,0.08);
+  }
+  .feature-icon {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    background: var(--croc-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+  }
+  .feature h3 { font-family: 'Fredoka', sans-serif; font-size: 1.08rem; font-weight: 600; margin-bottom: 8px; }
+  .feature p { font-size: 0.92rem; color: var(--ink-soft); line-height: 1.5; }
+
+  /* how it works */
+  .steps {
+    max-width: 900px;
+    margin: 0 auto 100px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; gap: 32px; } }
+  .step { text-align: center; padding: 0 18px; position: relative; }
+  .step-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--croc-dark);
+    background: var(--croc-light);
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+  }
+  .step h4 { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.05rem; margin-bottom: 8px; }
+  .step p { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.5; }
+  .step-connector {
+    position: absolute;
+    top: 15px; right: -50%;
+    width: 100%;
+    border-top: 2px dashed rgba(45,80,22,0.25);
+    z-index: 0;
+  }
+  @media (max-width: 760px) { .step-connector { display: none; } }
+
+  /* trust / stats strip */
+  .trust {
+    max-width: 700px;
+    margin: 0 auto 90px;
+    display: flex;
+    justify-content: center;
+    gap: clamp(28px, 6vw, 64px);
+    flex-wrap: wrap;
+    text-align: center;
+  }
+  .trust-stat .num { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.8rem; color: var(--croc-dark); }
+  .trust-stat .label { font-size: 0.82rem; color: var(--ink-soft); }
+
+  /* final CTA */
+  .final-cta {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+    background: var(--ink);
+    border-radius: 24px;
+    padding: 52px clamp(24px, 5vw, 56px);
+    color: #fff;
+  }
+  .final-cta h2 { font-family: 'Fredoka', sans-serif; font-size: clamp(1.6rem, 3.4vw, 2.1rem); margin-bottom: 12px; }
+  .final-cta p { color: rgba(255,255,255,0.7); margin-bottom: 26px; font-size: 0.98rem; }
+  .final-cta .btn-primary { background: var(--croc-light); color: var(--ink); box-shadow: 0 6px 0 #5f9330; }
+  .final-cta .btn-primary:hover { box-shadow: 0 8px 0 #5f9330; }
+
+  footer {
+    text-align: center;
+    padding: 34px 20px 44px;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  footer a { text-decoration: underline; text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <img class="brand-mark" src="logo.png" alt="croc-app logo" />
+    <span class="brand-name">croc-app</span>
+  </div>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="https://github.com/Dking08/croc-app">Source</a>
+    <a href="https://f-droid.org/en/packages/com.dking.crocapp/">F-Droid</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <img class="hero-logo" src="logo.png" alt="croc-app" />
+  <div class="companion-badge">
+    <span class="mono">croc-app</span>
+    <span class="badge-text">Android companion for <span class="mono">croc</span></span>
+  </div>
+  <h1>Send anything.<br>Just say the <span class="accent">code</span>.</h1>
+  <p>A fast, mobile-first Android client for <strong>croc</strong> — encrypted peer-to-peer transfer between any two devices, no account and no server storing your files.</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="https://f-droid.org/en/packages/com.dking.crocapp/">Get it on F-Droid</a>
+    <a class="btn btn-secondary" href="https://github.com/Dking08/croc-app">View source</a>
+  </div>
+</header>
+
+<div class="wave-wrap" aria-hidden="true">
+  <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+    <path class="wave-anim" fill="#f4efe0" d="M0,50 C 180,90 360,10 540,50 C 720,90 900,10 1080,50 C 1260,90 1440,10 1620,50 C 1800,90 1980,10 2160,50 L2160,110 L0,110 Z"/>
+  </svg>
+</div>
+
+<main class="bank">
+
+  <span class="section-label">Under the hood</span>
+  <h2 class="section-title">Built for how people actually share</h2>
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">⚡</div>
+      <h3>Quick send &amp; receive</h3>
+      <p>One tab for sending, one for receiving — pick a file, get a code, done. No setup screens in the way.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">▦</div>
+      <h3>QR-assisted transfers</h3>
+      <p>Scan instead of type. Point a camera at a code and the transfer starts, phone-to-phone or desktop-to-phone.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">↻</div>
+      <h3>Saved codes &amp; history</h3>
+      <p>Recent transfers stick around so you can resend, retry, or find that file you sent yourself last week.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🌐</div>
+      <h3>Speaks your language</h3>
+      <p>Actively localized by the community — Hindi, Chinese and Spanish so far, more on the way through Crowdin.</p>
+    </div>
+  </div>
+
+  <span class="section-label" id="how">The flow</span>
+  <h2 class="section-title">Three taps, zero accounts</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-connector"></div>
+      <div class="step-num">1</div>
+      <h4>Pick what to send</h4>
+      <p>A file, a folder, or just pasted text. croc-app hands you back a short code.</p>
+    </div>
+    <div class="step">
+      <div class="step-connector"></div>
+      <div class="step-num">2</div>
+      <h4>Share the code</h4>
+      <p>Say it out loud, paste it, or send the QR — whatever's fastest for the two of you.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>They receive it</h4>
+      <p>The other side enters the code and the transfer starts, encrypted end to end.</p>
+    </div>
+  </div>
+
+  <div class="trust">
+    <div class="trust-stat"><div class="num">90+</div><div class="label">GitHub stars</div></div>
+    <div class="trust-stat"><div class="num">500+</div><div class="label">release downloads</div></div>
+    <div class="trust-stat"><div class="num">100%</div><div class="label">open source</div></div>
+  </div>
+
+  <div class="final-cta">
+    <h2>Try it on your next transfer</h2>
+    <p>Free, open source, and it never touches a server you don't control.</p>
+    <a class="btn btn-primary" href="https://f-droid.org/en/packages/com.dking.crocapp/">Get croc-app on F-Droid</a>
+  </div>
+
+</main>
+
+<footer>
+  Built on <a href="https://github.com/schollz/croc">schollz/croc</a> ·
+  <a href="https://github.com/Dking08/croc-app">source on GitHub</a> ·
+  <a href="https://github.com/Dking08/croc-app/issues">report an issue</a>
+</footer>
+
+</body>
+</html>
