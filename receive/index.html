@@ -88,6 +88,7 @@
     <p class="sub" id="subtitle">Opening the app…</p>
     <div class="code-box" id="codeBox" style="display:none;"></div>
     <a class="btn btn-primary" id="openBtn" style="display:none;">Open in croc-app (v6+) </a>
+    <button class="btn btn-secondary" id="copyBtn" style="display:none;">Copy code</button>
     <a class="btn btn-secondary" href="https://f-droid.org/en/packages/com.dking.crocapp/">Get it on F-Droid</a>
     <a class="btn btn-secondary" href="https://github.com/Dking08/croc-app/releases/latest">Download APK from GitHub</a>
     <p class="status" id="status"></p>
@@ -101,13 +102,38 @@
   const openBtn = document.getElementById('openBtn');
   const status = document.getElementById('status');
 
+  const copyBtn = document.getElementById('copyBtn');
+
   if (code) {
     const deepLink = `croc://receive?code=${encodeURIComponent(code)}`;
     codeBox.textContent = code;
     codeBox.style.display = 'block';
     openBtn.href = deepLink;
     openBtn.style.display = 'block';
+    copyBtn.style.display = 'block';
+    codeBox.style.cursor = 'pointer';
+    codeBox.addEventListener('click', () => copyBtn.click());
     subtitle.textContent = 'Trying to open croc-app…';
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code);
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = 'Copy code'; }, 1500);
+      } catch (err) {
+        // Fallback for browsers without clipboard API / non-HTTPS
+        const ta = document.createElement('textarea');
+        ta.value = code;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = 'Copy code'; }, 1500);
+      }
+    });
 
     // Attempt auto-launch once
     window.location.href = deepLink;
