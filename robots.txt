@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /misc-visitors/
+
+Sitemap: https://croc-app.github.io/sitemap.xml

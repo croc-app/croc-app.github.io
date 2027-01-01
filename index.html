@@ -23,6 +23,52 @@
 <meta name="twitter:title" content="croc-app — send it across">
 <meta name="twitter:description" content="A fast, mobile-first Android client for croc — encrypted peer-to-peer transfer, no account, no server storage.">
 <meta name="twitter:image" content="https://croc-app.github.io/logo.png">
+<link rel="alternate" type="text/plain" href="https://croc-app.github.io/llms.txt" title="LLM summary">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "croc-app",
+  "alternateName": ["croc for Android", "croc Android client"],
+  "description": "A fast, open-source Android and Android TV client for croc — end-to-end encrypted peer-to-peer file, folder, and text transfer between any two devices over LAN or the internet, with no account and no server storage.",
+  "url": "https://croc-app.github.io/",
+  "downloadUrl": "https://github.com/Dking08/croc-app/releases/latest/download/croc-app.apk",
+  "installUrl": "https://f-droid.org/en/packages/com.dking.crocapp/",
+  "codeRepository": "https://github.com/Dking08/croc-app",
+  "image": "https://croc-app.github.io/logo.png",
+  "softwareVersion": "6.7.0",
+  "operatingSystem": "Android 8.0+, Android TV",
+  "applicationCategory": "UtilitiesApplication",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Dastageer",
+    "url": "https://github.com/Dking08"
+  },
+  "sameAs": [
+    "https://github.com/Dking08/croc-app",
+    "https://f-droid.org/en/packages/com.dking.crocapp/",
+    "https://crowdin.com/project/croc-app"
+  ],
+  "featureList": [
+    "End-to-end encrypted PAKE and AES-GCM transfers",
+    "Send files, folders, and clipboard text over LAN or the internet",
+    "Compatible with croc CLI on Windows, macOS, and Linux and getcroc.com",
+    "QR code generation, scanning, and deep-link receive flows",
+    "Encrypted Store Mode for browser pickup",
+    "Android TV support with D-pad navigation and built-in file picker",
+    "Dual-engine compatibility with croc v11 and legacy croc v10",
+    "Reproducible F-Droid builds with no accounts or tracking"
+  ]
+}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -226,6 +272,32 @@
   .feature h3 { font-family: 'Fredoka', sans-serif; font-size: 1.08rem; font-weight: 600; margin-bottom: 8px; }
   .feature p { font-size: 0.92rem; color: var(--ink-soft); line-height: 1.5; }
 
+  /* guide links strip */
+  .guides-grid {
+    max-width: 1040px;
+    margin: 0 auto 100px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .guide-tile {
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border-radius: 18px;
+    padding: 22px 20px;
+    border: 1px solid rgba(45,80,22,0.08);
+    text-decoration: none;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .guide-tile:hover {
+    transform: translateY(-2px);
+    border-color: rgba(45,80,22,0.28);
+  }
+  .guide-tile h3 { font-family: 'Fredoka', sans-serif; font-size: 1.04rem; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+  .guide-tile p { font-size: 0.89rem; color: var(--ink-soft); line-height: 1.48; flex: 1; margin-bottom: 12px; }
+  .guide-tile span { font-size: 0.85rem; font-weight: 600; color: var(--croc-dark); }
+
   /* release / what's new card */
   .release-card {
     max-width: 820px;
@@ -392,6 +464,7 @@
     <a href="#features">Features</a>
     <a href="#whats-new">What's new</a>
     <a href="#how">How it works</a>
+    <a href="/guides/">Guides</a>
     <a href="https://github.com/Dking08/croc-app">Source</a>
     <a href="https://f-droid.org/en/packages/com.dking.crocapp/">F-Droid</a>
   </div>
@@ -500,6 +573,31 @@
     </div>
   </div>
 
+  <span class="section-label" id="guides">Guides</span>
+  <h2 class="section-title">Setup, Android TV &amp; comparisons</h2>
+  <div class="guides-grid">
+    <a class="guide-tile" href="/guides/croc-android-app/">
+      <h3>croc for Android</h3>
+      <p>Full overview of features, PAKE encryption, dual-engine mode, and reproducible F-Droid builds.</p>
+      <span>Read overview →</span>
+    </a>
+    <a class="guide-tile" href="/guides/pc-to-android/">
+      <h3>PC to Android transfer</h3>
+      <p>Step-by-step encrypted transfers from Windows, macOS, or Linux to your phone.</p>
+      <span>View guide →</span>
+    </a>
+    <a class="guide-tile" href="/guides/android-tv/">
+      <h3>croc on Android TV</h3>
+      <p>Send files or APKs to Android TV using D-pad navigation and the built-in file picker.</p>
+      <span>TV setup →</span>
+    </a>
+    <a class="guide-tile" href="/guides/localsend-vs-croc-app/">
+      <h3>LocalSend vs croc-app</h3>
+      <p>A fair breakdown of LAN-first sharing vs internet-capable encrypted transfers.</p>
+      <span>Compare both →</span>
+    </a>
+  </div>
+
   <div class="trust">
     <div class="trust-stat"><div class="num">120+</div><div class="label">GitHub stars</div></div>
     <div class="trust-stat"><div class="num">12000+</div><div class="label">release downloads</div></div>
@@ -520,6 +618,7 @@
 </main>
 
 <footer>
+  <a href="/guides/">Guides</a> ·
   Built on <a href="https://github.com/schollz/croc">schollz/croc</a> ·
   <a href="https://github.com/Dking08/croc-app">source on GitHub</a> ·
   <a href="https://github.com/Dking08/croc-app/issues">report an issue</a>

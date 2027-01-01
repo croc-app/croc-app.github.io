@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LocalSend vs croc-app — which open-source file transfer tool fits?</title>
+<meta name="description" content="A factual comparison of LocalSend and croc-app: local Wi-Fi vs internet transfers, encryption, CLI compatibility, browser pickup, Android TV, and proxy support.">
+<meta name="theme-color" content="#5bc0eb">
+<link rel="canonical" href="https://croc-app.github.io/guides/localsend-vs-croc-app/">
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="apple-touch-icon" href="/logo.png">
+<link rel="alternate" type="text/plain" href="https://croc-app.github.io/llms.txt" title="LLM summary">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="croc-app">
+<meta property="og:title" content="LocalSend vs croc-app — honest comparison">
+<meta property="og:description" content="Local Wi-Fi discovery vs internet-capable PAKE-encrypted transfers. Compare features and pick the right tool.">
+<meta property="og:url" content="https://croc-app.github.io/guides/localsend-vs-croc-app/">
+<meta property="og:image" content="https://croc-app.github.io/logo.png">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LocalSend vs croc-app">
+<meta name="twitter:description" content="Factual comparison of LocalSend and croc-app for private, open-source file transfer.">
+<meta name="twitter:image" content="https://croc-app.github.io/logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guides/guides.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "LocalSend vs croc-app: which open-source file transfer tool should you use?",
+  "description": "Side-by-side comparison of LocalSend and croc-app across network scope, encryption, platform support, CLI workflows, and Android TV.",
+  "url": "https://croc-app.github.io/guides/localsend-vs-croc-app/",
+  "author": { "@type": "Person", "name": "Dastageer", "url": "https://github.com/Dking08" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can LocalSend send files over the internet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LocalSend is designed primarily for devices on the same local Wi-Fi/LAN. croc-app works both on a local LAN and across the internet via end-to-end encrypted relays."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is croc-app faster than LocalSend on home Wi-Fi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On the same Wi-Fi network, both can transfer directly over your LAN at high speeds. LocalSend's automatic device discovery makes quick same-room drops very convenient, while croc-app excels when you want a code phrase, terminal workflow, or cross-network transfer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I send a file to someone who doesn't have croc-app installed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. croc-app supports Store Mode (encrypted temporary upload for browser pickup) and direct links via getcroc.com, so recipients can download in a browser without installing an app."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav>
+  <a class="brand" href="/">
+    <img class="brand-mark" src="/logo.png" alt="croc-app logo">
+    <span class="brand-name">croc-app</span>
+  </a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/guides/" aria-current="page">Guides</a>
+    <a href="https://github.com/Dking08/croc-app">Source</a>
+    <a href="https://f-droid.org/en/packages/com.dking.crocapp/">F-Droid</a>
+  </div>
+</nav>
+
+<header class="guide-hero">
+  <div class="breadcrumbs">
+    <a href="/">Home</a> <span>/</span> <a href="/guides/">Guides</a> <span>/</span> <span>LocalSend vs croc-app</span>
+  </div>
+  <h1>LocalSend vs croc-app</h1>
+  <p class="lead">Both are great, free, open-source file transfer tools with no accounts. They solve slightly different problems — here is how they compare.</p>
+  <div class="meta-row">
+    <span class="meta-pill">Open Source</span>
+    <span class="meta-pill">No Accounts</span>
+    <span class="meta-pill">Honest Breakdown</span>
+  </div>
+</header>
+
+<div class="wave-wrap" aria-hidden="true">
+  <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+    <path fill="#f4efe0" d="M0,52 C 240,95 480,10 720,52 C 960,95 1200,12 1440,52 L1440,110 L0,110 Z"/>
+  </svg>
+</div>
+
+<main id="main" class="bank">
+  <article class="article">
+    <div class="card">
+      <span class="eyebrow">Side by side</span>
+      <h2>Key differences at a glance</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>croc-app (croc)</th>
+              <th>LocalSend</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Network scope</strong></td>
+              <td>Same LAN <em>and</em> over the internet (relays / DERP)</td>
+              <td>Primarily same local Wi-Fi / LAN</td>
+            </tr>
+            <tr>
+              <td><strong>Pairing method</strong></td>
+              <td>Short secret code phrase, QR code, or deep link</td>
+              <td>Automatic nearby device list on the same Wi-Fi</td>
+            </tr>
+            <tr>
+              <td><strong>Encryption</strong></td>
+              <td>End-to-end PAKE + AES-GCM (optional 2-word verify)</td>
+              <td>HTTPS / TLS between local peers</td>
+            </tr>
+            <tr>
+              <td><strong>Terminal / CLI workflow</strong></td>
+              <td>Native — full compatibility with <code>croc</code> CLI</td>
+              <td>GUI-first desktop &amp; mobile apps</td>
+            </tr>
+            <tr>
+              <td><strong>Recipient without app</strong></td>
+              <td>Yes — Store Mode &amp; <code>getcroc.com</code> web client</td>
+              <td>Requires LocalSend app (or web share mode on LAN)</td>
+            </tr>
+            <tr>
+              <td><strong>iOS app</strong></td>
+              <td>Use <code>getcroc.com</code> in Safari (croc-app is Android/TV)</td>
+              <td>Native iOS app available</td>
+            </tr>
+            <tr>
+              <td><strong>Android TV</strong></td>
+              <td>Dedicated D-pad UI, NavigationRail &amp; built-in file picker</td>
+              <td>Android app installable</td>
+            </tr>
+            <tr>
+              <td><strong>Proxy / Tor / custom relay</strong></td>
+              <td>SOCKS5, HTTP proxy, custom self-hosted relays, IPv6</td>
+              <td>Not designed around relay/proxy routing</td>
+            </tr>
+            <tr>
+              <td><strong>License &amp; F-Droid</strong></td>
+              <td>MIT · Reproducible F-Droid builds</td>
+              <td>Apache-2.0 · Available on F-Droid</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">Verdict</span>
+      <h2>Which one should you use?</h2>
+      <div class="split">
+        <div class="split-box">
+          <h3>Pick croc-app if you…</h3>
+          <ul class="clean-list">
+            <li>Send files between devices on <strong>different networks</strong> (Wi-Fi to mobile data, friend in another city).</li>
+            <li>Love the <strong><code>croc</code> CLI</strong> on Windows, macOS, or Linux and want a matching Android client.</li>
+            <li>Need <strong>Store Mode</strong> for async browser pickup or want to route through a custom relay / SOCKS5 proxy.</li>
+            <li>Transfer files or APKs to an <strong>Android TV</strong> with a remote.</li>
+          </ul>
+        </div>
+        <div class="split-box">
+          <h3>Pick LocalSend if you…</h3>
+          <ul class="clean-list">
+            <li>Almost always share with devices in the <strong>same room on the same Wi-Fi</strong>.</li>
+            <li>Want an AirDrop-style <strong>tap a nearby device name</strong> flow with zero codes.</li>
+            <li>Regularly send to <strong>iPhones / iPads</strong> with a native iOS app.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>Best setup for many people:</strong> Keep both! They are tiny, free, and open source — use LocalSend for instant iPhone/LAN drops, and croc-app whenever you cross networks, use a terminal, or send to Android TV.
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">FAQ</span>
+      <h2>Common questions</h2>
+      <details class="faq-item">
+        <summary>Can LocalSend send files over the internet?</summary>
+        <p>LocalSend focuses on local Wi-Fi/LAN transfers. croc-app works both locally and across the internet with end-to-end encryption.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is croc-app faster than LocalSend on home Wi-Fi?</summary>
+        <p>Both can transfer directly over your local network at high speeds when on the same Wi-Fi. The real difference is workflow: nearby device discovery (LocalSend) vs code phrases, CLI, and cross-network reach (croc-app).</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I send a file to someone who doesn't have croc-app installed?</summary>
+        <p>Yes. Use encrypted <strong>Store Mode</strong> in croc-app or send a <code>getcroc.com</code> link so the recipient can download in any modern browser.</p>
+      </details>
+    </div>
+
+    <div class="cta-box">
+      <h2>Try croc-app on your next transfer</h2>
+      <p>Encrypted peer-to-peer sharing across LAN and the internet — free and open source.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://f-droid.org/en/packages/com.dking.crocapp/">Get it on F-Droid</a>
+        <a class="btn btn-ghost" href="/guides/pc-to-android/">PC to Android guide</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <a href="/">Home</a> ·
+  <a href="/guides/">All Guides</a> ·
+  Built on <a href="https://github.com/schollz/croc">schollz/croc</a> ·
+  <a href="https://github.com/Dking08/croc-app">source on GitHub</a>
+</footer>
+</body>
+</html>

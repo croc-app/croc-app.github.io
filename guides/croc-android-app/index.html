@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>croc for Android — croc-app overview, encryption &amp; download</title>
+<meta name="description" content="croc-app is a free, open-source Android and Android TV client for schollz/croc. Send encrypted files, folders, and text peer-to-peer with QR codes, Store Mode, and F-Droid builds.">
+<meta name="theme-color" content="#5bc0eb">
+<link rel="canonical" href="https://croc-app.github.io/guides/croc-android-app/">
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="apple-touch-icon" href="/logo.png">
+<link rel="alternate" type="text/plain" href="https://croc-app.github.io/llms.txt" title="LLM summary">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="croc-app">
+<meta property="og:title" content="croc for Android — croc-app overview, encryption &amp; download">
+<meta property="og:description" content="A mobile-first Android and Android TV client for croc with PAKE encryption, QR codes, Store Mode, and reproducible F-Droid builds.">
+<meta property="og:url" content="https://croc-app.github.io/guides/croc-android-app/">
+<meta property="og:image" content="https://croc-app.github.io/logo.png">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="croc for Android — croc-app">
+<meta name="twitter:description" content="Open-source Android and Android TV client for schollz/croc with end-to-end encryption and no accounts.">
+<meta name="twitter:image" content="https://croc-app.github.io/logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guides/guides.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "croc for Android: croc-app overview, encryption, and downloads",
+  "description": "How croc-app brings schollz/croc end-to-end encrypted file, folder, and text transfers to Android phones, tablets, and Android TV.",
+  "url": "https://croc-app.github.io/guides/croc-android-app/",
+  "author": { "@type": "Person", "name": "Dastageer", "url": "https://github.com/Dking08" },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "croc-app",
+    "operatingSystem": "Android 8.0+, Android TV",
+    "applicationCategory": "UtilitiesApplication",
+    "license": "https://opensource.org/licenses/MIT",
+    "installUrl": "https://f-droid.org/en/packages/com.dking.crocapp/",
+    "downloadUrl": "https://github.com/Dking08/croc-app/releases/latest/download/croc-app.apk"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is croc-app compatible with the desktop croc CLI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. croc-app embeds the real upstream croc engine built from source, so it speaks the exact same protocol as the croc CLI on Windows, macOS, and Linux as well as the getcroc.com web client. It also includes an optional legacy croc v10.6.0 engine for older peers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do transfers require an account or upload files to a cloud server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Direct transfers require no account and no permanent server storage. Data is encrypted end to end with PAKE and AES-GCM. Only if you explicitly choose Store Mode are encrypted files temporarily uploaded for pickup."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I safely download croc-app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can install croc-app from F-Droid (reproducibly built from source), GitHub Releases, or Obtainium."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does croc-app work over mobile data and different Wi-Fi networks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. croc works on your local Wi-Fi/LAN and across the internet via relays, DERP, or your own self-hosted relay. It also supports SOCKS5 and HTTP proxies."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav>
+  <a class="brand" href="/">
+    <img class="brand-mark" src="/logo.png" alt="croc-app logo">
+    <span class="brand-name">croc-app</span>
+  </a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/guides/" aria-current="page">Guides</a>
+    <a href="https://github.com/Dking08/croc-app">Source</a>
+    <a href="https://f-droid.org/en/packages/com.dking.crocapp/">F-Droid</a>
+  </div>
+</nav>
+
+<header class="guide-hero">
+  <div class="breadcrumbs">
+    <a href="/">Home</a> <span>/</span> <a href="/guides/">Guides</a> <span>/</span> <span>croc for Android</span>
+  </div>
+  <h1>croc for Android</h1>
+  <p class="lead"><strong>croc-app</strong> is a free, open-source Android and Android TV client built around the real <code>croc</code> engine — no Termux required, no account, and end-to-end encryption on every transfer.</p>
+  <div class="meta-row">
+    <span class="meta-pill">MIT License</span>
+    <span class="meta-pill">Android 8.0+ &amp; TV</span>
+    <span class="meta-pill">F-Droid Reproducible</span>
+    <span class="meta-pill">com.dking.crocapp</span>
+  </div>
+</header>
+
+<div class="wave-wrap" aria-hidden="true">
+  <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+    <path fill="#f4efe0" d="M0,52 C 240,95 480,10 720,52 C 960,95 1200,12 1440,52 L1440,110 L0,110 Z"/>
+  </svg>
+</div>
+
+<main id="main" class="bank">
+  <article class="article">
+    <div class="card">
+      <span class="eyebrow">Why croc-app</span>
+      <h2>Full croc protocol in a native mobile app</h2>
+      <p>If you already use <a href="https://github.com/schollz/croc">schollz/croc</a> on Windows, macOS, or Linux, <strong>croc-app</strong> brings the same code-phrase workflow to Android phones, tablets, and TVs with a Material 3 interface built for touch and D-pad remotes.</p>
+      <ul class="clean-list">
+        <li><strong>Quick Send &amp; Quick Receive:</strong> Reuse default or saved code phrases (including a hold-and-slide Saved Codes dock) for fast repeat transfers.</li>
+        <li><strong>Files, folders, and clipboard text:</strong> Pick items inside the app or send directly from any Android Share Sheet.</li>
+        <li><strong>QR codes &amp; deep links:</strong> Scan codes with CameraX or share <code>https://croc-app.github.io/receive?code=…</code> links that open straight into Receive.</li>
+        <li><strong>Dual-engine compatibility:</strong> Ships with the current <code>croc v11</code> engine and offers an optional legacy <code>croc v10.6.0</code> fallback if the other device runs an older CLI.</li>
+        <li><strong>Encrypted Store Mode:</strong> Encrypt files on-device and upload temporarily for browser pickup on <code>getcroc.com</code> when the recipient doesn't have croc installed.</li>
+        <li><strong>Grouped history &amp; favorites:</strong> Multi-file transfers stay grouped together with file-type icons, quick open/share actions, and searchable codes.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">Security &amp; privacy</span>
+      <h2>How transfers stay private</h2>
+      <p>Every transfer uses <strong>Password-Authenticated Key Exchange (PAKE)</strong> to derive session keys from the short code phrase, then encrypts traffic with AES-GCM. Even when a public relay routes bytes across the internet, the relay cannot read file names or contents.</p>
+      <ul class="clean-list">
+        <li><strong>No accounts or cloud lock-in:</strong> Works out of the box with no sign-up, telemetry, or ads.</li>
+        <li><strong>Optional verification words:</strong> Enable two-word confirmation (<code>--confirm</code>) to compare matching words before a live transfer proceeds.</li>
+        <li><strong>Advanced network controls:</strong> Configure custom relays, IPv6 relays, local-LAN-only mode, SOCKS5/HTTP proxies (such as Tor/Orbot), PAKE curves, compression, and upload throttling.</li>
+        <li><strong>Reproducible builds:</strong> F-Droid builds croc-app from source, including compiling the vendored Go <code>croc</code> binaries from scratch.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">Downloads</span>
+      <h2>Install croc-app</h2>
+      <p>Supported architectures are <code>arm64-v8a</code> (modern phones/tablets) and <code>armeabi-v7a</code> (older phones and 32-bit Android TV devices).</p>
+      <ul class="clean-list">
+        <li><strong>F-Droid:</strong> <a href="https://f-droid.org/en/packages/com.dking.crocapp/">f-droid.org/en/packages/com.dking.crocapp</a> — recommended for automatic updates and reproducible builds.</li>
+        <li><strong>GitHub Releases:</strong> <a href="https://github.com/Dking08/croc-app/releases/latest">github.com/Dking08/croc-app/releases/latest</a> — universal and ABI-specific APKs.</li>
+        <li><strong>Obtainium:</strong> <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Dking08/croc-app/">Add croc-app in Obtainium</a> for direct GitHub release tracking.</li>
+      </ul>
+      <div class="callout">
+        <strong>Next step:</strong> Ready to move a file from your computer? Read the <a href="/guides/pc-to-android/">PC to Android encrypted transfer guide</a> or set up <a href="/guides/android-tv/">croc on Android TV</a>.
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">FAQ</span>
+      <h2>Common questions</h2>
+      <details class="faq-item">
+        <summary>Is croc-app compatible with the desktop croc CLI?</summary>
+        <p>Yes. croc-app compiles and bundles the upstream <code>croc</code> binary from source, so it works directly with Windows, macOS, and Linux CLI installations as well as <code>getcroc.com</code>. If you encounter an older <code>v10</code> peer, the app offers a one-tap switch to legacy mode.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do transfers require an account or upload files to a cloud server?</summary>
+        <p>No. Direct transfers require no account and never store your files on a server. Only optional Store Mode temporarily holds encrypted blobs so someone can pick them up later from a browser.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Where can I safely download croc-app?</summary>
+        <p>Use <a href="https://f-droid.org/en/packages/com.dking.crocapp/">F-Droid</a>, <a href="https://github.com/Dking08/croc-app/releases/latest">GitHub Releases</a>, or Obtainium. The source code is MIT-licensed on GitHub.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does croc-app work over mobile data and different Wi-Fi networks?</summary>
+        <p>Yes. Unlike LAN-only tools, croc transfers across the internet using encrypted relays and NAT traversal when devices aren't on the same Wi-Fi network, and uses direct local connections when possible.</p>
+      </details>
+    </div>
+
+    <div class="cta-box">
+      <h2>Get croc-app</h2>
+      <p>Fast, encrypted transfers on Android phones and TVs — free and open source.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://f-droid.org/en/packages/com.dking.crocapp/">Get it on F-Droid</a>
+        <a class="btn btn-ghost" href="https://github.com/Dking08/croc-app/releases/latest/download/croc-app.apk">Download APK</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <a href="/">Home</a> ·
+  <a href="/guides/">All Guides</a> ·
+  Built on <a href="https://github.com/schollz/croc">schollz/croc</a> ·
+  <a href="https://github.com/Dking08/croc-app">source on GitHub</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>croc on Android TV — send files &amp; APKs with D-pad navigation</title>
+<meta name="description" content="How to install and use croc-app on Android TV and Google TV to transfer movies, files, folders, and APKs securely with full D-pad navigation and a built-in local file picker.">
+<meta name="theme-color" content="#5bc0eb">
+<link rel="canonical" href="https://croc-app.github.io/guides/android-tv/">
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="apple-touch-icon" href="/logo.png">
+<link rel="alternate" type="text/plain" href="https://croc-app.github.io/llms.txt" title="LLM summary">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="croc-app">
+<meta property="og:title" content="croc on Android TV — send files &amp; APKs with D-pad navigation">
+<meta property="og:description" content="Send files, media, and APKs straight to Android TV or Google TV using croc-app with full D-pad support.">
+<meta property="og:url" content="https://croc-app.github.io/guides/android-tv/">
+<meta property="og:image" content="https://croc-app.github.io/logo.png">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="croc on Android TV — croc-app">
+<meta name="twitter:description" content="Encrypted file and APK transfers to Android TV with full D-pad navigation and a built-in file picker.">
+<meta name="twitter:image" content="https://croc-app.github.io/logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guides/guides.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Send files and APKs to Android TV using croc-app",
+  "description": "Install croc-app on Android TV or Google TV and transfer files encrypted from a phone or PC using D-pad navigation.",
+  "url": "https://croc-app.github.io/guides/android-tv/",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Download the right APK for your TV",
+      "text": "Check whether your Android TV uses arm64-v8a or 32-bit armeabi-v7a. Many budget TVs and sticks use armeabi-v7a. Download the matching APK or universal build from GitHub Releases or F-Droid."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Install croc-app on the TV",
+      "text": "Sideload via ADB (adb install croc-app.apk), a file manager, or F-Droid. croc-app includes a Leanback TV launcher banner so it appears directly on the TV home row."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Receive files using the D-pad",
+      "text": "Open croc-app on your TV, navigate to Receive with the left NavigationRail, enter the code phrase from your phone or PC, and start receiving. Files save to Downloads/croc-received."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which APK should I install on a 32-bit Android TV?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the armeabi-v7a APK (or the universal APK) from GitHub Releases. croc-app compiles a dedicated static ARMv7 croc engine for 32-bit TV boxes and sticks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My TV doesn't have a system file picker. Can I still send files from it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. When Android's DocumentsUI picker isn't present on a TV, croc-app automatically switches to its built-in local file and folder picker designed for D-pad navigation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Android 11+ TV ask for All Files Access?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On Android 11 and newer TVs without a system file picker, All Files Access lets the built-in browser see non-media files such as APKs, ZIP archives, and PDFs."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav>
+  <a class="brand" href="/">
+    <img class="brand-mark" src="/logo.png" alt="croc-app logo">
+    <span class="brand-name">croc-app</span>
+  </a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/guides/" aria-current="page">Guides</a>
+    <a href="https://github.com/Dking08/croc-app">Source</a>
+    <a href="https://f-droid.org/en/packages/com.dking.crocapp/">F-Droid</a>
+  </div>
+</nav>
+
+<header class="guide-hero">
+  <div class="breadcrumbs">
+    <a href="/">Home</a> <span>/</span> <a href="/guides/">Guides</a> <span>/</span> <span>Android TV</span>
+  </div>
+  <h1>croc on Android TV</h1>
+  <p class="lead">Send videos, documents, or APKs straight to your Android TV or Google TV from your phone or PC — no USB thumb drives, no sketchy transfer apps, and full remote/D-pad support.</p>
+  <div class="meta-row">
+    <span class="meta-pill">Leanback Banner</span>
+    <span class="meta-pill">D-pad Navigation</span>
+    <span class="meta-pill">arm64-v8a &amp; armeabi-v7a</span>
+  </div>
+</header>
+
+<div class="wave-wrap" aria-hidden="true">
+  <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+    <path fill="#f4efe0" d="M0,52 C 240,95 480,10 720,52 C 960,95 1200,12 1440,52 L1440,110 L0,110 Z"/>
+  </svg>
+</div>
+
+<main id="main" class="bank">
+  <article class="article">
+    <div class="card">
+      <span class="eyebrow">Built for the big screen</span>
+      <h2>TV-specific features in croc-app</h2>
+      <ul class="clean-list">
+        <li><strong>Leanback TV launcher support:</strong> Includes a TV banner so croc-app shows up properly on your Android TV / Google TV home screen.</li>
+        <li><strong>Side NavigationRail &amp; clear focus outlines:</strong> Designed around remote D-pad navigation with visible focus rings and smooth scrolling on active transfers.</li>
+        <li><strong>Built-in local file &amp; folder picker:</strong> Many TVs omit Android's system DocumentsUI picker — croc-app falls back to an integrated D-pad browser covering Downloads, Documents, Movies, Pictures, Music, and external/USB storage.</li>
+        <li><strong>No camera required:</strong> Gracefully hides QR scanning when a TV has no camera hardware.</li>
+        <li><strong>32-bit &amp; 64-bit engines:</strong> Ships both <code>arm64-v8a</code> and <code>armeabi-v7a</code> builds for older TV sticks and boxes.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">Setup</span>
+      <h2>Install and send your first file to TV</h2>
+      <ol class="step-list">
+        <li><strong>Pick the right APK:</strong> Grab the universal APK or match your TV's CPU architecture (<code>armeabi-v7a</code> for most 32-bit TV boxes/sticks, <code>arm64-v8a</code> for newer TVs) from <a href="https://github.com/Dking08/croc-app/releases/latest">GitHub Releases</a>.</li>
+        <li><strong>Install it:</strong> Use ADB from your computer:
+          <pre><code>adb connect &lt;tv-ip&gt;:5555
+adb install croc-app.apk</code></pre>
+        </li>
+        <li><strong>Open croc-app on your TV:</strong> Use the D-pad to pick <strong>Receive</strong> from the side NavigationRail, enter the code phrase shown on your phone or PC, and confirm.</li>
+        <li><strong>Save &amp; open:</strong> Received files land in <code>Downloads/croc-received</code>. You can open or install APKs directly from the completion screen or History tab (once your TV permits installs from croc-app).</li>
+      </ol>
+      <div class="callout">
+        <strong>Shortcut tip:</strong> Save a memorable default code phrase in Settings on your TV — then you can send from your phone's Quick tab and grab it on the TV with minimal typing on the remote.
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">FAQ</span>
+      <h2>Common TV questions</h2>
+      <details class="faq-item">
+        <summary>Which APK should I install on a 32-bit Android TV?</summary>
+        <p>Choose the <code>armeabi-v7a</code> APK (or the universal APK) from GitHub Releases. croc-app builds a dedicated static ARMv7 binary so transfers work reliably on 32-bit Android TV hardware.</p>
+      </details>
+      <details class="faq-item">
+        <summary>My TV doesn't have a system file picker. Can I still send files from it?</summary>
+        <p>Yes. When Android's system file picker is missing, croc-app automatically opens its built-in D-pad-friendly file and folder picker.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why does Android 11+ TV ask for All Files Access?</summary>
+        <p>On Android 11 and newer TVs without DocumentsUI, granting All Files Access lets the built-in browser display non-media files like APKs, ZIPs, and PDFs (not just photos and videos).</p>
+      </details>
+    </div>
+
+    <div class="cta-box">
+      <h2>Put croc-app on your TV</h2>
+      <p>Free, open source, and compatible with every croc client on phones and desktops.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/Dking08/croc-app/releases/latest">Download APK</a>
+        <a class="btn btn-ghost" href="/guides/pc-to-android/">PC to Android guide</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <a href="/">Home</a> ·
+  <a href="/guides/">All Guides</a> ·
+  Built on <a href="https://github.com/schollz/croc">schollz/croc</a> ·
+  <a href="https://github.com/Dking08/croc-app">source on GitHub</a>
+</footer>
+</body>
+</html>

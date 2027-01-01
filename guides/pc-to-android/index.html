@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Send files from PC to Android encrypted with croc — croc-app</title>
+<meta name="description" content="Step-by-step guide to sending encrypted files, folders, and clipboard text between Windows, macOS, or Linux and Android using croc and croc-app — no cloud, no cable, no account.">
+<meta name="theme-color" content="#5bc0eb">
+<link rel="canonical" href="https://croc-app.github.io/guides/pc-to-android/">
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="apple-touch-icon" href="/logo.png">
+<link rel="alternate" type="text/plain" href="https://croc-app.github.io/llms.txt" title="LLM summary">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="croc-app">
+<meta property="og:title" content="Send files from PC to Android encrypted with croc">
+<meta property="og:description" content="Transfer files, folders, and clipboard text between Windows, macOS, Linux, and Android with end-to-end encryption.">
+<meta property="og:url" content="https://croc-app.github.io/guides/pc-to-android/">
+<meta property="og:image" content="https://croc-app.github.io/logo.png">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Send files from PC to Android encrypted with croc">
+<meta name="twitter:description" content="Windows, macOS, and Linux to Android encrypted transfers using croc and croc-app.">
+<meta name="twitter:image" content="https://croc-app.github.io/logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guides/guides.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Send files from PC to Android encrypted using croc",
+  "description": "Transfer files, folders, or text between Windows, macOS, or Linux and Android with end-to-end PAKE encryption using croc and croc-app.",
+  "url": "https://croc-app.github.io/guides/pc-to-android/",
+  "tool": [
+    { "@type": "HowToTool", "name": "croc CLI (Windows, macOS, or Linux)" },
+    { "@type": "HowToTool", "name": "croc-app on Android" }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Install croc on your computer",
+      "text": "Install croc via scoop or winget on Windows, Homebrew on macOS, or the official install script / package manager on Linux."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Install croc-app on Android",
+      "text": "Install croc-app from F-Droid, GitHub Releases, or Obtainium."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Start sending from your PC",
+      "text": "Run croc send path/to/file (or croc send --text \"hello\") in your terminal to generate a secret code phrase."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Receive in croc-app",
+      "text": "Open the Receive tab in croc-app, enter the code phrase (or scan the QR code with --qrcode), and tap Receive. Files save to Downloads/croc-received by default."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do my PC and Android phone need to be on the same Wi-Fi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. When both devices are on the same LAN, croc tries a direct local connection first. When they are on different networks (for example PC on Ethernet and phone on 5G), croc seamlessly routes end-to-end encrypted data through a relay."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do I see 'Older croc Detected'?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your computer is running croc v10 while croc-app defaults to croc v11. Update croc on your PC, or tap the Legacy Mode button in croc-app to finish the transfer immediately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are received files saved on Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By default, files are saved to Downloads/croc-received. You can choose a custom folder in Settings or override the destination for a single receive session."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav>
+  <a class="brand" href="/">
+    <img class="brand-mark" src="/logo.png" alt="croc-app logo">
+    <span class="brand-name">croc-app</span>
+  </a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/guides/" aria-current="page">Guides</a>
+    <a href="https://github.com/Dking08/croc-app">Source</a>
+    <a href="https://f-droid.org/en/packages/com.dking.crocapp/">F-Droid</a>
+  </div>
+</nav>
+
+<header class="guide-hero">
+  <div class="breadcrumbs">
+    <a href="/">Home</a> <span>/</span> <a href="/guides/">Guides</a> <span>/</span> <span>PC to Android</span>
+  </div>
+  <h1>Send files from PC to Android, encrypted</h1>
+  <p class="lead">Move files, folders, or clipboard text between Windows, macOS, or Linux and your Android phone — no USB cable, no email attachments, and no cloud account.</p>
+  <div class="meta-row">
+    <span class="meta-pill">Windows · macOS · Linux</span>
+    <span class="meta-pill">LAN or Internet</span>
+    <span class="meta-pill">PAKE + AES-GCM</span>
+  </div>
+</header>
+
+<div class="wave-wrap" aria-hidden="true">
+  <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+    <path fill="#f4efe0" d="M0,52 C 240,95 480,10 720,52 C 960,95 1200,12 1440,52 L1440,110 L0,110 Z"/>
+  </svg>
+</div>
+
+<main id="main" class="bank">
+  <article class="article">
+    <div class="card">
+      <span class="eyebrow">Step 1</span>
+      <h2>Install croc on your computer</h2>
+      <p>Install the official <a href="https://github.com/schollz/croc">croc CLI</a> on your desktop or laptop:</p>
+      <h3>Windows</h3>
+      <pre><code>scoop install croc
+# or
+winget install schollz.croc</code></pre>
+      <h3>macOS</h3>
+      <pre><code>brew install croc</code></pre>
+      <h3>Linux</h3>
+      <pre><code>curl https://getcroc.schollz.com | bash
+# or use your distro package manager (apt, pacman, dnf, nix)</code></pre>
+      <p>On Android, install <strong>croc-app</strong> from <a href="https://f-droid.org/en/packages/com.dking.crocapp/">F-Droid</a> or <a href="https://github.com/Dking08/croc-app/releases/latest">GitHub Releases</a>.</p>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">Step 2</span>
+      <h2>Send from PC to Android</h2>
+      <ol class="step-list">
+        <li>Open a terminal on your PC and run:
+          <pre><code>croc send /path/to/file.pdf</code></pre>
+          Want a scannable QR code in the terminal too? Add <code>--qrcode</code>:
+          <pre><code>croc send --qrcode /path/to/file.pdf</code></pre>
+        </li>
+        <li>Your terminal prints a short secret code phrase (for example <code>bold-wave-rock</code>).</li>
+        <li>On Android, open <strong>croc-app</strong> → <strong>Receive</strong>, type the code phrase (or tap the QR scanner icon), and tap <strong>Receive</strong>.</li>
+        <li>The encrypted transfer begins and saves to <code>Downloads/croc-received</code> (or your custom folder from Settings).</li>
+      </ol>
+      <div class="callout">
+        <strong>Tip for quick text snippets:</strong> Run <code>croc send --text "https://example.com"</code> on your PC. croc-app detects text transfers automatically and offers one-tap copy or open URL.
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">Reverse flow</span>
+      <h2>Send from Android to PC</h2>
+      <ol class="step-list">
+        <li>In <strong>croc-app</strong>, open the <strong>Send</strong> tab (or share a file directly from any app using Android's Share Sheet).</li>
+        <li>Pick files, a folder, or text. croc-app generates a secret code phrase and QR code.</li>
+        <li>On your PC, run the command shown (with the secret code phrase via <code>CROC_SECRET</code> or entered when prompted):
+          <pre><code>croc &lt;code-phrase&gt;</code></pre>
+        </li>
+        <li>Accept the prompt on your computer and the files arrive decrypted in your current directory.</li>
+      </ol>
+      <p>For repeat personal transfers, set a <strong>Default Secret Code</strong> in croc-app Settings and use the <strong>Quick</strong> tab for one-tap clipboard and file sharing.</p>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">Troubleshooting</span>
+      <h2>Quick fixes for common issues</h2>
+      <ul class="clean-list">
+        <li><strong>"Older croc Detected":</strong> Your PC is running <code>croc v10</code> while croc-app defaults to <code>v11</code>. Update your desktop CLI, or tap <em>Legacy Mode</em> in croc-app to complete the transfer right away.</li>
+        <li><strong>"Could not secure channel":</strong> Confirm both devices have the exact same code phrase (with hyphens), or scan the QR code to avoid typos.</li>
+        <li><strong>Slow or blocked relay on strict Wi-Fi:</strong> Try switching networks, waiting a few seconds if public relay rate limits trigger, or enabling <em>Built-in DNS</em> / configuring a custom relay in Advanced Settings.</li>
+        <li><strong>Same Wi-Fi, want maximum speed:</strong> Make sure neither device is blocking local LAN ports, or enable <em>Local Only</em> in croc-app Advanced Settings when both devices share the same network.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">FAQ</span>
+      <h2>Common questions</h2>
+      <details class="faq-item">
+        <summary>Do my PC and Android phone need to be on the same Wi-Fi?</summary>
+        <p>No. On the same LAN, croc tries a direct local connection first. Across different networks (like office Ethernet to phone mobile data), it automatically routes encrypted traffic through a relay.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why do I see "Older croc Detected"?</summary>
+        <p>Your PC is running croc v10 while croc-app uses v11 by default. Updating the CLI solves it permanently, or you can tap Legacy Mode in croc-app for instant compatibility.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Where are received files saved on Android?</summary>
+        <p>By default in <code>Downloads/croc-received</code>. You can change the default folder in Settings or pick a one-off folder on the Receive tab.</p>
+      </details>
+    </div>
+
+    <div class="cta-box">
+      <h2>Pair it with croc-app on Android</h2>
+      <p>Skip USB cables and cloud links — send straight from your terminal to your phone.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://f-droid.org/en/packages/com.dking.crocapp/">Get it on F-Droid</a>
+        <a class="btn btn-ghost" href="/guides/localsend-vs-croc-app/">Compare with LocalSend</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <a href="/">Home</a> ·
+  <a href="/guides/">All Guides</a> ·
+  Built on <a href="https://github.com/schollz/croc">schollz/croc</a> ·
+  <a href="https://github.com/Dking08/croc-app">source on GitHub</a>
+</footer>
+</body>
+</html>

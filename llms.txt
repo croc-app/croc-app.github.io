@@ -1,0 +1,50 @@
+# croc-app
+
+> Free, open-source Android and Android TV client for `croc` (by schollz) — encrypted peer-to-peer file, folder, and text transfer between any two devices over LAN or the internet, with no account and no server storing your files.
+
+## Key Facts
+
+- Package ID: `com.dking.crocapp`
+- License: MIT
+- Platforms: Android 8.0+ (arm64-v8a and armeabi-v7a) and Android TV (D-pad navigation)
+- Latest published release: `v6.7.0` (bundled `croc` engine `v11.7.2`, plus optional legacy `croc v10.6.0` compatibility mode)
+- Encryption: End-to-end encrypted using PAKE (Password-Authenticated Key Exchange) and AES-GCM; relays cannot read transfer contents
+- Network support: Works on local Wi-Fi/LAN and across the internet (relays, custom self-hosted relays, SOCKS5/HTTP proxies, IPv6)
+- Cross-platform: Fully compatible with the `croc` CLI on Windows, macOS, and Linux, and the official `getcroc.com` web client
+- Privacy: No accounts, no tracking, no ads, reproducible F-Droid builds
+- Source code: https://github.com/Dking08/croc-app
+
+## Features
+
+- Quick Send & Quick Receive flows with saved codes and a hold-and-slide Saved Codes dock
+- Send files, entire folders, or clipboard text directly from the app or Android Share Sheet
+- QR code generation, scanning, and `croc://` / `https://croc-app.github.io/receive?code=` deep links
+- Encrypted Store Mode for temporary browser pickup when the receiver does not have `croc` installed
+- Dual-engine support (current `croc v11` with automatic fallback prompt for legacy `croc v10` peers)
+- Android TV interface with D-pad navigation, NavigationRail, and a built-in local file picker
+- Optional two-word transfer verification (`--confirm`)
+- Grouped multi-file transfer history and favorites
+- Community translations via Crowdin (English, Spanish, Hindi, Simplified Chinese, Traditional Chinese)
+
+## Downloads
+
+- [F-Droid](https://f-droid.org/en/packages/com.dking.crocapp/)
+- [GitHub Releases](https://github.com/Dking08/croc-app/releases/latest)
+- [Direct APK](https://github.com/Dking08/croc-app/releases/latest/download/croc-app.apk)
+- [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Dking08/croc-app/)
+
+## Guides
+
+- [Guides index](https://croc-app.github.io/guides/): Overview of all croc-app setup and comparison guides
+- [croc for Android](https://croc-app.github.io/guides/croc-android-app/): Full overview of croc-app, features, encryption, F-Droid builds, and FAQ
+- [Send files from PC to Android encrypted](https://croc-app.github.io/guides/pc-to-android/): Step-by-step Windows, macOS, and Linux transfer guide with troubleshooting
+- [croc on Android TV](https://croc-app.github.io/guides/android-tv/): Installing and transferring files or APKs to Android TV using D-pad navigation
+- [LocalSend vs croc-app](https://croc-app.github.io/guides/localsend-vs-croc-app/): Factual comparison of LAN-first vs internet-capable encrypted file sharing
+
+## Upstream & Community
+
+- [Upstream croc CLI (schollz/croc)](https://github.com/schollz/croc)
+- [Official croc web client](https://getcroc.com/)
+- [Issue Tracker](https://github.com/Dking08/croc-app/issues)
+- [Changelogs](https://github.com/Dking08/croc-app/tree/master/fastlane/metadata/android/en-US/changelogs)
+- [Translations (Crowdin)](https://crowdin.com/project/croc-app)
