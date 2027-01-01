@@ -38,13 +38,13 @@
   "step": [
     {
       "@type": "HowToStep",
-      "name": "Download the right APK for your TV",
-      "text": "Check whether your Android TV uses arm64-v8a or 32-bit armeabi-v7a. Many budget TVs and sticks use armeabi-v7a. Download the matching APK or universal build from GitHub Releases or F-Droid."
+      "name": "Download croc-app-tv-v7a.apk",
+      "text": "Download croc-app-tv-v7a.apk from GitHub Releases (built specifically for 32-bit armeabi-v7a Android TV devices and sticks; newer 64-bit TVs can use the standard arm64-v8a APK)."
     },
     {
       "@type": "HowToStep",
-      "name": "Install croc-app on the TV",
-      "text": "Sideload via ADB (adb install croc-app.apk), a file manager, or F-Droid. croc-app includes a Leanback TV launcher banner so it appears directly on the TV home row."
+      "name": "Install croc-app with a file explorer",
+      "text": "Copy croc-app-tv-v7a.apk to your TV (or download it directly on the TV), open it with any file explorer on the TV, and allow installs from that file manager when prompted. croc-app includes a Leanback launcher banner so it appears directly on the TV home row."
     },
     {
       "@type": "HowToStep",
@@ -64,7 +64,7 @@
       "name": "Which APK should I install on a 32-bit Android TV?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Use the armeabi-v7a APK (or the universal APK) from GitHub Releases. croc-app compiles a dedicated static ARMv7 croc engine for 32-bit TV boxes and sticks."
+        "text": "Download croc-app-tv-v7a.apk from GitHub Releases. There is no universal APK — croc-app-tv-v7a.apk includes a dedicated static ARMv7 croc engine built specifically for 32-bit Android TV boxes and sticks."
       }
     },
     {
@@ -140,11 +140,8 @@
       <span class="eyebrow">Setup</span>
       <h2>Install and send your first file to TV</h2>
       <ol class="step-list">
-        <li><strong>Pick the right APK:</strong> Grab the universal APK or match your TV's CPU architecture (<code>armeabi-v7a</code> for most 32-bit TV boxes/sticks, <code>arm64-v8a</code> for newer TVs) from <a href="https://github.com/Dking08/croc-app/releases/latest">GitHub Releases</a>.</li>
-        <li><strong>Install it:</strong> Use ADB from your computer:
-          <pre><code>adb connect &lt;tv-ip&gt;:5555
-adb install croc-app.apk</code></pre>
-        </li>
+        <li><strong>Download <code>croc-app-tv-v7a.apk</code>:</strong> Grab <code>croc-app-tv-v7a.apk</code> from <a href="https://github.com/Dking08/croc-app/releases/latest">GitHub Releases</a> (there is no universal APK — this build is made for 32-bit <code>armeabi-v7a</code> TV boxes and sticks; 64-bit TVs can use the standard <code>arm64-v8a</code> APK).</li>
+        <li><strong>Install it using a file explorer:</strong> Open <code>croc-app-tv-v7a.apk</code> directly on your TV using any file explorer app (via a USB drive or TV download app), approve unknown-app installation if prompted, and tap Install.</li>
         <li><strong>Open croc-app on your TV:</strong> Use the D-pad to pick <strong>Receive</strong> from the side NavigationRail, enter the code phrase shown on your phone or PC, and confirm.</li>
         <li><strong>Save &amp; open:</strong> Received files land in <code>Downloads/croc-received</code>. You can open or install APKs directly from the completion screen or History tab (once your TV permits installs from croc-app).</li>
       </ol>
@@ -158,7 +155,7 @@ adb install croc-app.apk</code></pre>
       <h2>Common TV questions</h2>
       <details class="faq-item">
         <summary>Which APK should I install on a 32-bit Android TV?</summary>
-        <p>Choose the <code>armeabi-v7a</code> APK (or the universal APK) from GitHub Releases. croc-app builds a dedicated static ARMv7 binary so transfers work reliably on 32-bit Android TV hardware.</p>
+        <p>Download <code>croc-app-tv-v7a.apk</code> from GitHub Releases. There is no universal APK — <code>croc-app-tv-v7a.apk</code> includes a dedicated static ARMv7 binary so transfers work reliably on 32-bit Android TV hardware.</p>
       </details>
       <details class="faq-item">
         <summary>My TV doesn't have a system file picker. Can I still send files from it?</summary>
