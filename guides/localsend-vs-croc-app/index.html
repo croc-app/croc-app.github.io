@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LocalSend vs croc-app — which open-source file transfer tool fits?</title>
-<meta name="description" content="A factual comparison of LocalSend and croc-app: local Wi-Fi vs internet transfers, encryption, CLI compatibility, browser pickup, Android TV, and proxy support.">
+<meta name="description" content="LocalSend vs croc-app: why croc-app works on enterprise, campus, and guest Wi-Fi where LAN discovery is blocked, plus encryption, CLI, Android TV, and Store Mode compared.">
 <meta name="theme-color" content="#5bc0eb">
 <link rel="canonical" href="https://croc-app.github.io/guides/localsend-vs-croc-app/">
 <link rel="icon" type="image/png" href="/logo.png">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="croc-app">
 <meta property="og:title" content="LocalSend vs croc-app — honest comparison">
-<meta property="og:description" content="Local Wi-Fi discovery vs internet-capable PAKE-encrypted transfers. Compare features and pick the right tool.">
+<meta property="og:description" content="Works even on enterprise or campus Wi-Fi where LAN discovery is blocked. Compare LocalSend and croc-app side by side.">
 <meta property="og:url" content="https://croc-app.github.io/guides/localsend-vs-croc-app/">
 <meta property="og:image" content="https://croc-app.github.io/logo.png">
 
@@ -33,7 +33,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "LocalSend vs croc-app: which open-source file transfer tool should you use?",
-  "description": "Side-by-side comparison of LocalSend and croc-app across network scope, encryption, platform support, CLI workflows, and Android TV.",
+  "description": "Side-by-side comparison of LocalSend and croc-app, including enterprise and campus Wi-Fi where LAN discovery is blocked, encryption, platform support, CLI workflows, and Android TV.",
   "url": "https://croc-app.github.io/guides/localsend-vs-croc-app/",
   "author": { "@type": "Person", "name": "Dastageer", "url": "https://github.com/Dking08" }
 }
@@ -45,10 +45,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Can LocalSend send files over the internet?",
+      "name": "Can LocalSend send files over the internet or enterprise Wi-Fi?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "LocalSend is designed primarily for devices on the same local Wi-Fi/LAN. croc-app works both on a local LAN and across the internet via end-to-end encrypted relays."
+        "text": "LocalSend relies on local network discovery over the same Wi-Fi/LAN, which often fails on enterprise, office, campus, or hotel networks with AP isolation or blocked multicast. croc-app does not depend on LAN discovery — it works on restricted Wi-Fi and across the internet via end-to-end encrypted relays."
       }
     },
     {
@@ -92,7 +92,7 @@
     <a href="/">Home</a> <span>/</span> <a href="/guides/">Guides</a> <span>/</span> <span>LocalSend vs croc-app</span>
   </div>
   <h1>LocalSend vs croc-app</h1>
-  <p class="lead">Both are great, free, open-source file transfer tools with no accounts. They solve slightly different problems — here is how they compare.</p>
+  <p class="lead">Both are free, open-source file transfer tools with no accounts. The biggest difference: <strong>croc-app works even on enterprise, office, campus, or guest Wi-Fi where LAN discovery is blocked</strong> — and across the internet.</p>
   <div class="meta-row">
     <span class="meta-pill">Open Source</span>
     <span class="meta-pill">No Accounts</span>
@@ -121,6 +121,11 @@
             </tr>
           </thead>
           <tbody>
+            <tr>
+              <td><strong>Enterprise / restricted Wi-Fi</strong></td>
+              <td><strong>Works</strong> — no LAN discovery required; uses encrypted relays when multicast or client-to-client traffic is blocked</td>
+              <td>Often blocked on corporate, campus, or guest Wi-Fi with AP isolation or disabled multicast discovery</td>
+            </tr>
             <tr>
               <td><strong>Network scope</strong></td>
               <td>Same LAN <em>and</em> over the internet (relays / DERP)</td>
@@ -178,6 +183,7 @@
         <div class="split-box">
           <h3>Pick croc-app if you…</h3>
           <ul class="clean-list">
+            <li>Use <strong>enterprise, office, campus, or guest Wi-Fi</strong> where LAN discovery and multicast are blocked (AP/client isolation).</li>
             <li>Send files between devices on <strong>different networks</strong> (Wi-Fi to mobile data, friend in another city).</li>
             <li>Love the <strong><code>croc</code> CLI</strong> on Windows, macOS, or Linux and want a matching Android client.</li>
             <li>Need <strong>Store Mode</strong> for async browser pickup or want to route through a custom relay / SOCKS5 proxy.</li>
@@ -202,8 +208,8 @@
       <span class="eyebrow">FAQ</span>
       <h2>Common questions</h2>
       <details class="faq-item">
-        <summary>Can LocalSend send files over the internet?</summary>
-        <p>LocalSend focuses on local Wi-Fi/LAN transfers. croc-app works both locally and across the internet with end-to-end encryption.</p>
+        <summary>Can LocalSend send files over enterprise Wi-Fi or the internet?</summary>
+        <p>LocalSend relies on local Wi-Fi/LAN discovery, so it often can't see devices on enterprise, campus, or guest networks where client isolation or multicast blocking is turned on. croc-app works cleanly on those networks — and across the internet — with end-to-end encryption.</p>
       </details>
       <details class="faq-item">
         <summary>Is croc-app faster than LocalSend on home Wi-Fi?</summary>

@@ -40,7 +40,7 @@
 - [croc for Android](https://croc-app.github.io/guides/croc-android-app/): Full overview of croc-app, features, encryption, F-Droid builds, and FAQ
 - [Send files from PC to Android encrypted](https://croc-app.github.io/guides/pc-to-android/): Step-by-step Windows, macOS, and Linux transfer guide with troubleshooting
 - [croc on Android TV](https://croc-app.github.io/guides/android-tv/): Installing and transferring files or APKs to Android TV using D-pad navigation
-- [LocalSend vs croc-app](https://croc-app.github.io/guides/localsend-vs-croc-app/): Factual comparison of LAN-first vs internet-capable encrypted file sharing
+- [LocalSend vs croc-app](https://croc-app.github.io/guides/localsend-vs-croc-app/): Comparison highlighting enterprise/restricted Wi-Fi where LAN discovery is blocked vs LAN-first sharing
 
 ## Upstream & Community
 
