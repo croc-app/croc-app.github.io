@@ -37,7 +37,7 @@
   "installUrl": "https://f-droid.org/en/packages/com.dking.crocapp/",
   "codeRepository": "https://github.com/Dking08/croc-app",
   "image": "https://croc-app.github.io/logo.png",
-  "softwareVersion": "6.7.0",
+  "softwareVersion": "6.7.1",
   "operatingSystem": "Android 8.0+, Android TV",
   "applicationCategory": "UtilitiesApplication",
   "license": "https://opensource.org/licenses/MIT",
@@ -65,6 +65,7 @@
     "Encrypted Store Mode for browser pickup",
     "Android TV support with D-pad navigation and built-in file picker",
     "Dual-engine compatibility with croc v11 and legacy croc v10",
+    "Background transfers with foreground service, WakeLock, Wi-Fi lock, and live progress notification",
     "Reproducible F-Droid builds with no accounts or tracking"
   ]
 }
@@ -474,7 +475,7 @@
   <img class="hero-logo" src="logo.png" alt="croc-app" />
   <div class="companion-badge">
     <span class="badge-text">Best Android companion for <span class="mono">croc</span></span>
-    <span class="version-pill mono">v6.7.0</span>
+    <span class="version-pill mono">v6.7.1</span>
   </div>
   <h1>Send anything.<br>Just say the <span class="accent">code</span>.</h1>
   <p>A fast, mobile-first Android client for <strong>croc</strong> — encrypted peer-to-peer transfer between any two devices, no account and no server storing your files.</p>
@@ -529,22 +530,22 @@
   </div>
 
   <span class="section-label" id="whats-new">Latest release</span>
-  <h2 class="section-title">What's new in v6.7.0</h2>
+  <h2 class="section-title">What's new in v6.7.1</h2>
   <div class="release-card">
     <div class="release-head">
-      <h3>UIX Overhaul &amp; TV Support</h3>
+      <h3>croc v11.7.5 &amp; Background Transfers</h3>
       <div class="release-pills">
-        <span class="pill">croc-app v6.7.0</span>
-        <span class="pill">croc v11.7.2</span>
+        <span class="pill">croc-app v6.7.1</span>
+        <span class="pill">croc v11.7.5</span>
       </div>
     </div>
     <ul class="release-list">
-      <li><strong>Refreshed UI/UX</strong> across Quick, Send, Receive, and History screens.</li>
-      <li><strong>Expressive transfer feedback</strong> with wavy progress bars, circular gauges, and a completion animation.</li>
-      <li><strong>Android TV support</strong> with full D-pad navigation.</li>
-      <li><strong>Hold-and-slide Saved Codes dock</strong> directly on Quick Receive.</li>
-      <li><strong>Grouped transfer history</strong> with expandable multi-file lists and file-type icons.</li>
-      <li><strong>Engine &amp; stability updates</strong> — bumped <span class="mono">croc</span> to v11.7.2, plus QR scan, folder naming, and performance fixes.</li>
+      <li><strong>Updated <span class="mono">croc</span> to v11.7.5</strong> with keepalive, proxy, streaming, and relay fixes.</li>
+      <li><strong>Background transfer support</strong> via a <span class="mono">dataSync</span> foreground service with WakeLock, Wi-Fi lock, progress notification, and cancel action.</li>
+      <li><strong>Android DNS &amp; Tailcat fixes</strong> including bounded debug public-IP lookup and cleaner concurrent startup handling.</li>
+      <li><strong>Fixed 100% exit stall</strong> by extending process exit wait so large transfers finish cleanly.</li>
+      <li><strong>Fixed instant 0% / missing QR</strong> caused by the upstream startup banner, and updated Quick completion text to show elapsed time.</li>
+      <li><strong>Stability &amp; polish</strong> across phones, tablets, and Android TV.</li>
     </ul>
     <div class="release-footer">
       <a href="https://github.com/Dking08/croc-app/tree/master/fastlane/metadata/android/en-US/changelogs">View all changelogs on GitHub →</a>
@@ -612,7 +613,7 @@
       <a class="btn btn-ghost" href="https://github.com/Dking08/croc-app/releases/latest/download/croc-app.apk">GitHub APK</a>
       <a class="btn btn-ghost" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Dking08/croc-app/">Obtainium</a>
     </div>
-    <div class="final-meta mono">v6.7.0 · com.dking.crocapp</div>
+    <div class="final-meta mono">v6.7.1 · com.dking.crocapp</div>
   </div>
 
 </main>

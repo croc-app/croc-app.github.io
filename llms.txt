@@ -7,7 +7,7 @@
 - Package ID: `com.dking.crocapp`
 - License: MIT
 - Platforms: Android 8.0+ (arm64-v8a and armeabi-v7a) and Android TV (D-pad navigation)
-- Latest published release: `v6.7.0` (bundled `croc` engine `v11.7.2`, plus optional legacy `croc v10.6.0` compatibility mode)
+- Latest release: `v6.7.1` (bundled `croc` engine `v11.7.5`, plus optional legacy `croc v10.6.0` compatibility mode)
 - Encryption: End-to-end encrypted using PAKE (Password-Authenticated Key Exchange) and AES-GCM; relays cannot read transfer contents
 - Network support: Works on local Wi-Fi/LAN and across the internet (relays, custom self-hosted relays, SOCKS5/HTTP proxies, IPv6)
 - Cross-platform: Fully compatible with the `croc` CLI on Windows, macOS, and Linux, and the official `getcroc.com` web client
@@ -21,6 +21,7 @@
 - QR code generation, scanning, and `croc://` / `https://croc-app.github.io/receive?code=` deep links
 - Encrypted Store Mode for temporary browser pickup when the receiver does not have `croc` installed
 - Dual-engine support (current `croc v11` with automatic fallback prompt for legacy `croc v10` peers)
+- Background transfer foreground service with WakeLock, Wi-Fi lock, live progress notification, and cancel action
 - Android TV interface with D-pad navigation, NavigationRail, and a built-in local file picker
 - Optional two-word transfer verification (`--confirm`)
 - Grouped multi-file transfer history and favorites
